@@ -38,6 +38,16 @@ export function commentsFieldName(agentKey: AgentKey): string {
   return `${agentKey}_misc_comments`;
 }
 
+/** Every export field name written for one agent, in a stable order. */
+export function gradeFieldNames(agentKey: AgentKey, rubric: Rubric): string[] {
+  return [
+    totalFieldName(agentKey),
+    ...rubric.criteria.map((criterion) => criterionFieldName(agentKey, rubric, criterion.id)),
+    tagsFieldName(agentKey),
+    commentsFieldName(agentKey),
+  ];
+}
+
 /* -------------------------------------------------------------------------- */
 /* Empty state and rubric-driven scoring                                      */
 /* -------------------------------------------------------------------------- */

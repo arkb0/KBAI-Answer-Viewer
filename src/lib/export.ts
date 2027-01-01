@@ -7,12 +7,13 @@ import type {
   Rubric,
 } from '@/types';
 import { AGENTS, GROUND_TRUTH } from './agents';
-import { compareAnswers } from './correctness';
+import { compareAnswers, hasAgentAnswer } from './correctness';
 import {
   UNGRADED,
   commentsFieldName,
   createEmptyGrade,
   criterionFieldName,
+  gradeFieldNames,
   isValidScore,
   summariseGrade,
   tagsFieldName,
@@ -95,6 +96,13 @@ export function buildExport(
     const row: GradeRow | undefined = grades[index];
 
     for (const agent of AGENTS) {
+      // An agent with no answer at all is never graded, so none of its grade
+      // fields are written — including any carried over from an imported file.
+      if (!hasAgentAnswer(record, agent)) {
+        for (const field of gradeFieldNames(agent.key, rubric)) delete exported[field];
+        continue;
+      }
+
       const grade = row?.[agent.key] ?? createEmptyGrade();
       Object.assign(exported, gradeFieldsForAgent(agent.key, grade, rubric));
     }

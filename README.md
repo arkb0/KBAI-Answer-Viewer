@@ -45,8 +45,9 @@ The app opens with `src/data/sampleQuestions.json`. Use **Load JSON** to replace
 ## Review mode (grading mode off)
 
 - The ground truth sits at the top of each question and is read-only.
-- Four tabs below switch between the agents; the selected agent's answer and explanation
-  are editable and export verbatim.
+- One tab per agent that supplied an answer; the selected agent's answer and explanation
+  are editable and export verbatim. An agent with no answer at all (as opposed to a wrong
+  answer) has no tab, because there is nothing to review.
 - Each agent is marked **Correct** or **Incorrect** by comparing its answer with the ground
   truth, ignoring case and outer whitespace. Explanations never affect correctness.
   **No answer** and **Not comparable** cover missing agent answers and missing ground truth.
@@ -54,10 +55,12 @@ The app opens with `src/data/sampleQuestions.json`. Use **Load JSON** to replace
 
 ## Grading mode
 
-- All answers and explanations are read-only. Five tabs show one answer at a time: Ground
-  truth plus the four agents.
-- A rubric sits below every tab. On the Ground truth tab it is a reference table; on each
-  agent tab it is interactive and the agent's score is shown with the total.
+- All answers and explanations are read-only. One tab is shown per answer: Ground truth
+  plus each agent that supplied an answer.
+- On wide screens the question and the selected answer sit in the left column while the
+  rubric fills the right column; on narrow screens the rubric stacks below the answer.
+- On the Ground truth tab the rubric is a reference table; on each agent tab it is
+  interactive and the agent's score is shown with the total.
 - Click a score cell to set it; click the chosen cell again to clear it. The total is the
   sum of the criteria and stays **UNGRADED** until every criterion has a score
   (`require_all_criteria`). Tags are multi-select; tags restricted by `applies_to` are only
@@ -82,7 +85,8 @@ share a last segment.
   the same agent are mutually exclusive (tick one to switch); ticked conditions across
   agents combine with AND, and only questions satisfying all of them are included.
 - Each exported question keeps its original fields and gains these grade fields for each
-  agent prefix (`gpt`, `rubric_sp`, `ivy`, `ivy_jw`):
+  agent prefix (`gpt`, `rubric_sp`, `ivy`, `ivy_jw`). An agent with no answer at all is
+  never graded, so none of its grade fields are written:
   - `<prefix>_score_total`
   - `<prefix>_score_<criterion key>` (e.g. `gpt_score_grounding`)
   - `<prefix>_qualitative_tags` (comma-separated ids, empty when none)

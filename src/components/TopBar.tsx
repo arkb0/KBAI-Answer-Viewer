@@ -1,4 +1,5 @@
 import type { AppView } from '@/types';
+import { cn } from '@/utils/cn';
 import { Button } from './Button';
 import { Toggle } from './Toggle';
 import { DownloadIcon, MenuIcon, UploadIcon } from './icons';
@@ -35,7 +36,12 @@ export function TopBar({
 
   return (
     <header className='border-b border-line bg-surface'>
-      <div className='mx-auto flex w-full max-w-3xl flex-wrap items-center gap-x-3 gap-y-2 px-5 py-3 sm:px-8'>
+      <div
+        className={cn(
+          'mx-auto flex w-full flex-wrap items-center gap-x-3 gap-y-2 px-5 py-3 sm:px-8',
+          gradingMode && view === 'question' ? 'max-w-7xl' : 'max-w-3xl',
+        )}
+      >
         <div className='flex min-w-0 flex-1 basis-full items-center gap-2 sm:basis-0'>
           <Button
             variant='ghost'

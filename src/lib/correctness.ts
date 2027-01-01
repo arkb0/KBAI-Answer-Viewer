@@ -39,6 +39,21 @@ export function getStatuses(record: RawRecord): StatusMap {
   return statuses;
 }
 
+/**
+ * True when the agent actually supplied an answer for this question. This is
+ * deliberately narrower than the correctness status: a blank or absent answer
+ * is "no answer at all", while an answer that merely disagrees with the ground
+ * truth is incorrect and is still reviewed.
+ */
+export function hasAgentAnswer(record: RawRecord, agent: AgentDef): boolean {
+  return !isMissingValue(record[agent.answerField]);
+}
+
+/** The agents that supplied an answer for this question, in dataset order. */
+export function getAgentsWithAnswers(record: RawRecord): AgentDef[] {
+  return AGENTS.filter((agent) => hasAgentAnswer(record, agent));
+}
+
 export type MissingFieldName = 'answer' | 'explanation';
 
 export interface MissingAgentInfo {

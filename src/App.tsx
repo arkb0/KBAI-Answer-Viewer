@@ -21,6 +21,7 @@ import {
 } from '@/lib/grades';
 import { rubric } from '@/lib/rubric';
 import { errorMessage } from '@/lib/text';
+import { cn } from '@/utils/cn';
 import { Button } from '@/components/Button';
 import { ExportDialog } from '@/components/ExportDialog';
 import { AlertTriangleIcon, CloseIcon, UploadIcon } from '@/components/icons';
@@ -296,7 +297,16 @@ export default function App() {
         />
 
         <main className='min-h-0 flex-1 overflow-y-auto'>
-          <div className='mx-auto w-full max-w-3xl px-5 py-6 sm:px-8 sm:py-8'>
+          {/*
+            Grading mode shows the answer and the rubric side by side, so its
+            container is wider than the single-column reading layout.
+          */}
+          <div
+            className={cn(
+              'mx-auto w-full px-5 py-6 sm:px-8 sm:py-8',
+              gradingMode && view === 'question' ? 'max-w-7xl' : 'max-w-3xl',
+            )}
+          >
             {loadError ? (
               <ErrorNotice message={loadError} onDismiss={() => setLoadError(null)} />
             ) : null}
