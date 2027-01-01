@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+
+/*
+ * One raw palette, two semantic themes. The light palette is the Agrarian
+ * palette supplied for the project; the dark palette is its darker counterpart.
+ * Every component uses semantic tokens so that both themes stay in sync.
+ */
+:root {
+  color-scheme: light;
+
+  /* Agrarian palette (light theme). */
+  --agrarian-blue: #403f84;
+  --agrarian-sky: #2f9fd9;
+  --agrarian-yellow: #f8d727;
+  --agrarian-green: #005c45;
+
+  /* Shape, text and state tokens. */
+  --app-canvas: #f4f5f9;
+  --app-surface: #ffffff;
+  --app-surface-2: #eef0f6;
+  --app-surface-3: #e4e7f0;
+  --app-tab-active: #ffffff;
+  --app-line: #dce0ea;
+  --app-line-strong: #c2c8d7;
+  --app-ink: #1a1c30;
+  --app-ink-soft: #565b74;
+  --app-ink-faint: #646a80;
+  --app-accent: var(--agrarian-blue);
+  --app-accent-solid: var(--agrarian-blue);
+  --app-accent-solid-hover: #33326e;
+  --app-accent-soft: #ecebf7;
+  --app-accent-ink: #ffffff;
+  --app-focus: var(--agrarian-sky);
+  --app-success: var(--agrarian-green);
+  --app-success-soft: #e4f2ed;
+  --app-danger: #a23f2b;
+  --app-danger-soft: #fbeae5;
+  --app-warning: #7a5a00;
+  --app-warning-soft: #fcf4d3;
+  --app-chart-fill: var(--agrarian-green);
+}
+
+/* Dark theme follows the operating system unless the user has chosen otherwise. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --app-canvas: #10111a;
+    --app-surface: #181a27;
+    --app-surface-2: #212436;
+    --app-surface-3: #2a2d42;
+    --app-tab-active: #2b2f45;
+    --app-line: #2c3044;
+    --app-line-strong: #3e435b;
+    --app-ink: #f1f2f8;
+    --app-ink-soft: #b5bace;
+    --app-ink-faint: #8d93a9;
+    --app-accent: #a5a3f4;
+    --app-accent-solid: #5250a8;
+    --app-accent-solid-hover: #605ebc;
+    --app-accent-soft: #24253c;
+    --app-accent-ink: #ffffff;
+    --app-focus: #56b7e8;
+    --app-success: #6fd3ad;
+    --app-success-soft: #132a24;
+    --app-danger: #f2947c;
+    --app-danger-soft: #2e1b18;
+    --app-warning: #f3d764;
+    --app-warning-soft: #2a2510;
+    --app-chart-fill: #2f9c7b;
+  }
+}
+
+/*
+ * Expose the tokens above as Tailwind utilities (bg-surface, text-ink, etc.).
+ * `inline` keeps the utility pointing at the custom property so the media query
+ * above switches themes without re-generating any utility classes.
+ */
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+
+  --color-canvas: var(--app-canvas);
+  --color-surface: var(--app-surface);
+  --color-surface-2: var(--app-surface-2);
+  --color-surface-3: var(--app-surface-3);
+  --color-tab-active: var(--app-tab-active);
+  --color-line: var(--app-line);
+  --color-line-strong: var(--app-line-strong);
+  --color-ink: var(--app-ink);
+  --color-ink-soft: var(--app-ink-soft);
+  --color-ink-faint: var(--app-ink-faint);
+  --color-accent: var(--app-accent);
+  --color-accent-solid: var(--app-accent-solid);
+  --color-accent-solid-hover: var(--app-accent-solid-hover);
+  --color-accent-soft: var(--app-accent-soft);
+  --color-accent-ink: var(--app-accent-ink);
+  --color-focus: var(--app-focus);
+  --color-success: var(--app-success);
+  --color-success-soft: var(--app-success-soft);
+  --color-danger: var(--app-danger);
+  --color-danger-soft: var(--app-danger-soft);
+  --color-warning: var(--app-warning);
+  --color-warning-soft: var(--app-warning-soft);
+  --color-chart-fill: var(--app-chart-fill);
+  --color-agrarian-blue: var(--agrarian-blue);
+  --color-agrarian-sky: var(--agrarian-sky);
+  --color-agrarian-yellow: var(--agrarian-yellow);
+  --color-agrarian-green: var(--agrarian-green);
+}
+
+@layer base {
+  body {
+    min-height: 100%;
+    background-color: var(--app-canvas);
+    color: var(--app-ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--app-accent-soft);
+    color: var(--app-ink);
+  }
+
+  input[type='checkbox'] {
+    accent-color: var(--app-accent-solid);
+  }
+}
+
+@layer components {
+  /* A consistent, visible keyboard focus ring for every interactive control. */
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--app-focus);
+    outline-offset: 2px;
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--app-ink-faint);
+  }
+}

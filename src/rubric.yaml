@@ -1,0 +1,80 @@
+rubric_id: kbai_reasoning_evaluation_v1
+title: KBAI Reasoning Evaluation
+agents: # Do not return an error if an agent's answer doesn't exist.
+  - GPT
+  - Rubric-SP
+  - Ivy
+  - Ivy-JW
+scale: # 0-2 scale for each of the criteria below
+  - score: 0
+    label: Poor
+  - score: 1
+    label: Partial
+  - score: 2
+    label: Good
+criteria: # Suggestion (feel free to improve): Clickable table that displays the text in the table itself (so the grader doesn't have to pull up the rubric again and again)
+  - id: course_grounding
+    name: Course Grounding
+    levels:
+      0: "Misrepresents or contradicts course material."
+      1: "Partially grounded; contains some inaccuracies or unsupported claims."
+      2: "Faithfully reflects relevant KBAI concepts and terminology."
+  - id: logical_soundness
+    name: Logical Soundness
+    levels:
+      0: "Major logical errors, non-sequiturs, or contradictions."
+      1: "Reasoning is mostly sound but contains minor gaps or inconsistencies."
+      2: "Coherent, relevant, and logically consistent reasoning."
+  - id: epistemic_calibration
+    name: Epistemic Calibration
+    levels:
+      0: "Seriously miscalibrated: unjustified certainty, pervasive evasiveness, or failure to acknowledge important uncertainty."
+      1: "Some miscalibration, but generally reasonable confidence management."
+      2: "Confidence is proportionate to the evidence; genuine uncertainty is acknowledged appropriately."
+qualitative_tags: # Suggestion: Multi-select checkboxes
+  selection: multiple
+  required: false
+  options:
+    - id: question_misinterpretation
+      label: Question misinterpretation
+      applies_to: all
+    - id: wrong_skill
+      label: Wrong skill
+      applies_to: # This is irrelevant as a flag for the other agents and should only be an option for Ivy and Ivy-JW
+        - Ivy
+        - Ivy-JW
+    - id: non_sequitur
+      label: Non-sequitur
+      applies_to: all
+    - id: unnecessary_hedging
+      label: Unnecessary hedging
+      applies_to: all
+    - id: unsupported_assertion
+      label: Unsupported assertion
+      applies_to: all
+    - id: course_material_misinterpretation
+      label: Course-material misinterpretation
+      applies_to: all
+    - id: verbose_answer
+      label: Verbose answer
+      applies_to: all
+    - id: irrelevant_answer
+      label: Irrelevant answer
+      applies_to: all
+comments: # Optional textbox
+  id: miscellaneous_comments
+  label: Miscellaneous Comments
+  type: textarea
+  required: false
+total: # Simply the sum of the 0-2 scores across the criteria above
+  label: Total
+  calculation: sum
+  source: criteria
+  maximum: 6
+  automatic: true
+  display: true
+grading:
+  require_all_criteria: true
+  allow_multiple_tags: true
+  comments_optional: true
+  tags_affect_total: false
