@@ -11,6 +11,10 @@ const __dirname = path.dirname(__filename);
 // https://vite.dev/config/
 export default defineConfig({
   base: "/KBAI-Answer-Viewer/",
+  // The preview proxy reaches the dev server from a generated `*.e2b.app` host.
+  server: {
+    allowedHosts: true,
+  },
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {

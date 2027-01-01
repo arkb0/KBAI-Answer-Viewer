@@ -9,6 +9,11 @@ import { CheckCircleIcon } from './icons';
 interface RubricPanelProps {
   /** Reference mode is used under the ground-truth tab: no score controls. */
   readOnly?: boolean;
+  /**
+   * Draw the top divider used when the panel continues an answer card. Turn it
+   * off when the panel fills a card of its own, as in the side-by-side layout.
+   */
+  bordered?: boolean;
   agent?: AgentDef;
   grade?: AgentGrade;
   onSetScore?: (criterionId: string, score: number | undefined) => void;
@@ -23,6 +28,7 @@ interface RubricPanelProps {
  */
 export function RubricPanel({
   readOnly = false,
+  bordered = true,
   agent,
   grade,
   onSetScore,
@@ -47,7 +53,7 @@ export function RubricPanel({
   return (
     <section
       aria-label={interactive && agent ? `Rubric for ${agent.name}` : 'Rubric reference'}
-      className='border-t border-line px-5 py-5 sm:px-6'
+      className={cn('px-5 py-5 sm:px-6', bordered && 'border-t border-line')}
     >
       <div className='flex flex-wrap items-start justify-between gap-x-6 gap-y-3'>
         <div className='min-w-0'>
